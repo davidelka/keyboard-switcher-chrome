@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl">
+<html>
 <head>
   <meta charset="UTF-8">
   <title>Keyboard Switcher - Settings</title>
@@ -9,7 +9,6 @@
       padding: 20px;
       max-width: 600px;
       margin: 0 auto;
-      direction: rtl;
     }
     
     h1 {
@@ -34,7 +33,7 @@
     }
     
     input[type="checkbox"] {
-      margin-left: 10px;
+      margin-right: 10px;
       width: 18px;
       height: 18px;
       cursor: pointer;
@@ -45,7 +44,7 @@
       padding: 15px;
       border-radius: 5px;
       margin-top: 10px;
-      border-right: 4px solid #2196f3;
+      border-left: 4px solid #2196f3;
     }
     
     .shortcut-info p {
@@ -93,27 +92,27 @@
   </style>
 </head>
 <body>
-  <h1>⚙️ הגדרות Keyboard Switcher</h1>
+  <h1>⚙️ Keyboard Switcher Settings</h1>
   
   <div class="section">
-    <h2>🔔 התראות</h2>
+    <h2>🔔 Notifications</h2>
     <label>
       <input type="checkbox" id="showNotifications" checked>
-      הצג התראה לאחר החלפת טקסט
+      Show notification after switching text
     </label>
   </div>
   
   <div class="section">
-    <h2>⌨️ קיצור מקלדת</h2>
+    <h2>⌨️ Keyboard Shortcut</h2>
     <div class="shortcut-info">
-      <p><strong>קיצור נוכחי:</strong> <code>Ctrl+Shift+T</code></p>
-      <p>כדי לשנות את קיצור המקלדת:</p>
-      <p>1. לך ל-<code>chrome://extensions/shortcuts</code></p>
-      <p>2. מצא את "Keyboard Switcher"</p>
-      <p>3. לחץ על עיפרון ליד "Switch keyboard layout"</p>
-      <p>4. הקלד את הקיצור החדש שלך</p>
+      <p><strong>Current shortcut:</strong> <code>Ctrl+Shift+K</code></p>
+      <p>To change the keyboard shortcut:</p>
+      <p>1. Go to <code>chrome://extensions/shortcuts</code></p>
+      <p>2. Find "Keyboard Switcher"</p>
+      <p>3. Click the pencil icon next to "Switch keyboard layout"</p>
+      <p>4. Enter your new shortcut</p>
     </div>
-    <button id="openShortcuts">פתח הגדרות קיצורי מקלדת</button>
+    <button id="openShortcuts">Open Keyboard Shortcuts Settings</button>
   </div>
   
   <div class="status" id="status"></div>
