@@ -75,4 +75,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
+// Initialize default settings on install
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === 'install') {
+    chrome.storage.sync.set({
+      showNotifications: true,
+      enabledLayouts: ['en', 'he'],
+      layoutMemory: {}
+    }, () => {
+      console.log('Default settings initialized');
+    });
+  }
+});
+
 console.log('Keyboard Switcher background script loaded');

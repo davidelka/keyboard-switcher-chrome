@@ -7,23 +7,27 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       padding: 20px;
-      max-width: 600px;
+      max-width: 700px;
       margin: 0 auto;
     }
-    
+
     h1 {
       color: #333;
       border-bottom: 2px solid #4285f4;
       padding-bottom: 10px;
     }
-    
+
     .section {
       margin: 30px 0;
       padding: 20px;
       background: #f5f5f5;
       border-radius: 8px;
     }
-    
+
+    .section h2 {
+      margin-top: 0;
+    }
+
     label {
       display: flex;
       align-items: center;
@@ -31,14 +35,14 @@
       cursor: pointer;
       font-size: 14px;
     }
-    
+
     input[type="checkbox"] {
       margin-right: 10px;
       width: 18px;
       height: 18px;
       cursor: pointer;
     }
-    
+
     .shortcut-info {
       background: #e3f2fd;
       padding: 15px;
@@ -46,19 +50,19 @@
       margin-top: 10px;
       border-left: 4px solid #2196f3;
     }
-    
+
     .shortcut-info p {
       margin: 5px 0;
       font-size: 13px;
     }
-    
+
     .shortcut-info code {
       background: #fff;
       padding: 2px 6px;
       border-radius: 3px;
       font-family: monospace;
     }
-    
+
     button {
       background: #4285f4;
       color: white;
@@ -69,31 +73,197 @@
       font-size: 14px;
       margin-top: 10px;
     }
-    
+
     button:hover {
       background: #357ae8;
     }
-    
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
     .status {
       margin-top: 10px;
       padding: 10px;
       border-radius: 5px;
       display: none;
     }
-    
+
     .status.show {
       display: block;
     }
-    
+
     .status.success {
       background: #d4edda;
       color: #155724;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .layout-list {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+
+    .layout-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      margin: 8px 0;
+      background: white;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    .layout-item input[type="checkbox"] {
+      margin-right: 12px;
+    }
+
+    .layout-name {
+      flex: 1;
+      font-size: 15px;
+    }
+
+    .layout-native-name {
+      color: #666;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .layout-controls {
+      display: flex;
+      gap: 5px;
+    }
+
+    .layout-controls button {
+      padding: 5px 10px;
+      margin: 0;
+      font-size: 12px;
+      min-width: 32px;
+    }
+
+    .cycle-preview {
+      background: #fff;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .cycle-preview strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #000;
+    }
+
+    .cycle-preview .preview-text {
+      font-family: monospace;
+      color: #2196f3;
+      padding: 8px;
+      background: #f5f5f5;
+      border-radius: 3px;
+    }
+
+    .help-text {
+      font-size: 13px;
+      color: #666;
+      margin-top: 10px;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <h1>⚙️ Keyboard Switcher Settings</h1>
-  
+
+  <div class="section">
+    <h2>🌍 Keyboard Layouts</h2>
+    <p class="help-text">
+      Select at least 2 layouts to enable cycling. Use the arrows to reorder them.
+      The extension will detect which layout your text is in and convert it to the next layout in your cycle.
+    </p>
+
+    <ul class="layout-list" id="layoutList">
+      <li class="layout-item" data-layout="en">
+        <input type="checkbox" id="layout-en" value="en">
+        <label for="layout-en" class="layout-name">
+          English <span class="layout-native-name">(QWERTY)</span>
+        </label>
+        <div class="layout-controls">
+          <button class="move-up" title="Move up">↑</button>
+          <button class="move-down" title="Move down">↓</button>
+        </div>
+      </li>
+      <li class="layout-item" data-layout="he">
+        <input type="checkbox" id="layout-he" value="he">
+        <label for="layout-he" class="layout-name">
+          Hebrew <span class="layout-native-name">(עברית)</span>
+        </label>
+        <div class="layout-controls">
+          <button class="move-up" title="Move up">↑</button>
+          <button class="move-down" title="Move down">↓</button>
+        </div>
+      </li>
+      <li class="layout-item" data-layout="ru">
+        <input type="checkbox" id="layout-ru" value="ru">
+        <label for="layout-ru" class="layout-name">
+          Russian <span class="layout-native-name">(Русский)</span>
+        </label>
+        <div class="layout-controls">
+          <button class="move-up" title="Move up">↑</button>
+          <button class="move-down" title="Move down">↓</button>
+        </div>
+      </li>
+      <li class="layout-item" data-layout="ar">
+        <input type="checkbox" id="layout-ar" value="ar">
+        <label for="layout-ar" class="layout-name">
+          Arabic <span class="layout-native-name">(العربية)</span>
+        </label>
+        <div class="layout-controls">
+          <button class="move-up" title="Move up">↑</button>
+          <button class="move-down" title="Move down">↓</button>
+        </div>
+      </li>
+      <li class="layout-item" data-layout="es">
+        <input type="checkbox" id="layout-es" value="es">
+        <label for="layout-es" class="layout-name">
+          Spanish <span class="layout-native-name">(Español)</span>
+        </label>
+        <div class="layout-controls">
+          <button class="move-up" title="Move up">↑</button>
+          <button class="move-down" title="Move down">↓</button>
+        </div>
+      </li>
+      <li class="layout-item" data-layout="fr">
+        <input type="checkbox" id="layout-fr" value="fr">
+        <label for="layout-fr" class="layout-name">
+          French <span class="layout-native-name">(Français - AZERTY)</span>
+        </label>
+        <div class="layout-controls">
+          <button class="move-up" title="Move up">↑</button>
+          <button class="move-down" title="Move down">↓</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cycle-preview" id="cyclePreview">
+      <strong>Cycle Order Preview:</strong>
+      <div class="preview-text" id="previewText">Select at least 2 layouts</div>
+    </div>
+
+    <p class="help-text">
+      <strong>How it works:</strong> The extension remembers your last conversion for each layout.
+      For example, if you convert English→Hebrew, next time you select English text it will convert to Hebrew again.
+      To change the path, convert from a different layout in your cycle.
+    </p>
+  </div>
+
   <div class="section">
     <h2>🔔 Notifications</h2>
     <label>
@@ -101,7 +271,7 @@
       Show notification after switching text
     </label>
   </div>
-  
+
   <div class="section">
     <h2>⌨️ Keyboard Shortcut</h2>
     <div class="shortcut-info">
@@ -114,9 +284,9 @@
     </div>
     <button id="openShortcuts">Open Keyboard Shortcuts Settings</button>
   </div>
-  
+
   <div class="status" id="status"></div>
-  
+
   <script src="options.js"></script>
 </body>
 </html>
