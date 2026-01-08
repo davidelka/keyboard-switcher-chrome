@@ -81,7 +81,8 @@ chrome.runtime.onInstalled.addListener((details) => {
     chrome.storage.sync.set({
       showNotifications: true,
       enabledLayouts: ['en', 'he'],
-      layoutMemory: {}
+      layoutMemory: {},
+      caseControl: 'preserve'
     }, () => {
       console.log('Default settings initialized');
     });

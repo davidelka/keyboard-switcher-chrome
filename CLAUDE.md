@@ -40,8 +40,9 @@ This is a Chrome Manifest V3 extension that switches keyboard layouts for select
 - Reordering UI: up/down arrow buttons to change cycle order
 - Cycle preview: visual display of the layout cycle (e.g., "English → Hebrew → Russian → English")
 - Validation: ensures minimum 2 layouts are selected
+- Case control: radio buttons to choose case behavior (preserve/lowercase/uppercase)
 - Notification toggle: enable/disable conversion notifications
-- Uses chrome.storage.sync for persistent settings (enabledLayouts, layoutMemory, showNotifications)
+- Uses chrome.storage.sync for persistent settings (enabledLayouts, layoutMemory, showNotifications, caseControl)
 - Provides UI to open Chrome's keyboard shortcuts settings page
 
 ### Key Workflows
@@ -56,9 +57,15 @@ This is a Chrome Manifest V3 extension that switches keyboard layouts for select
      - Check layoutMemory[sourceLayout] for remembered target
      - If no memory or invalid, use next layout in enabledLayouts cycle
    - Generates character mapping between source and target using physical key positions
-   - Applies mapping and replaces text
+   - Applies mapping to convert text
+   - Applies case transformation based on user's caseControl setting:
+     - 'preserve': Keep original case (default)
+     - 'lowercase': Convert all to lowercase
+     - 'uppercase': Convert all to UPPERCASE
+   - Replaces text in the page
+   - Copies converted text to clipboard using navigator.clipboard.writeText()
    - Updates layoutMemory with source→target mapping
-   - Sends notification to background.js with conversion direction
+   - Sends notification to background.js with conversion direction (includes "copied to clipboard" message)
 
 2. **Layout Detection:**
    - For each enabled layout, counts characters matching its charSet regex
@@ -85,6 +92,22 @@ This is a Chrome Manifest V3 extension that switches keyboard layouts for select
    - Waits 100ms for script initialization
    - Retries message sending after injection
 
+## Storage Schema (chrome.storage.sync)
+
+The extension stores the following settings:
+```javascript
+{
+  enabledLayouts: ['en', 'he', 'ru'],  // Ordered list of enabled layouts
+  layoutMemory: {                       // Smart memory for conversions
+    'en': 'he',
+    'he': 'ru',
+    'ru': 'en'
+  },
+  showNotifications: true,              // Show/hide conversion notifications
+  caseControl: 'preserve'               // Case behavior: 'preserve', 'lowercase', or 'uppercase'
+}
+```
+
 ## Loading the Extension
 
 1. Open Chrome and navigate to `chrome://extensions/`
@@ -102,16 +125,22 @@ Manual testing approach:
    - Verify minimum 2 layouts validation works
    - Test reordering with up/down arrows
    - Confirm cycle preview updates correctly
+   - Test case control options (preserve/lowercase/uppercase)
 4. Test text conversion on web pages:
    - Navigate to any web page
    - Select text in different element types
    - Press Ctrl+Shift+K (or Command+Shift+K on Mac)
    - Verify correct layout detection and conversion
-5. Test smart memory:
+5. Test case control:
+   - Set to "Preserve case" - convert "HeLLo" should preserve mixed case
+   - Set to "Convert to lowercase" - convert "HeLLo" should become all lowercase
+   - Set to "Convert to UPPERCASE" - convert "hello" should become all uppercase
+   - Verify converted text in clipboard respects case setting
+6. Test smart memory:
    - Convert English→Hebrew, then English→Hebrew again (should remember)
    - Convert Hebrew→Russian, then English→Hebrew (should still go to Hebrew)
    - Verify layoutMemory in chrome.storage.sync updates correctly
-6. Test all layout pairs:
+7. Test all layout pairs:
    - English ↔ Hebrew
    - English ↔ Russian
    - English ↔ Arabic

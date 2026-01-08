@@ -9,10 +9,17 @@ const LAYOUT_NAMES = {
 
 // Load saved settings
 document.addEventListener('DOMContentLoaded', () => {
-  chrome.storage.sync.get(['showNotifications', 'enabledLayouts'], (result) => {
+  chrome.storage.sync.get(['showNotifications', 'enabledLayouts', 'caseControl'], (result) => {
     // Load notification preference
     document.getElementById('showNotifications').checked =
       result.showNotifications !== false; // Default to true
+
+    // Load case control preference
+    const caseControl = result.caseControl || 'preserve';
+    const caseRadio = document.getElementById(`case${caseControl.charAt(0).toUpperCase() + caseControl.slice(1)}`);
+    if (caseRadio) {
+      caseRadio.checked = true;
+    }
 
     // Load enabled layouts
     const enabledLayouts = result.enabledLayouts || ['en', 'he'];
@@ -156,6 +163,17 @@ function updateCyclePreview() {
   previewText.textContent = cycleText;
   previewText.style.color = '#2196f3';
 }
+
+// Save case control settings
+document.querySelectorAll('input[name="caseControl"]').forEach(radio => {
+  radio.addEventListener('change', (e) => {
+    chrome.storage.sync.set({
+      caseControl: e.target.value
+    }, () => {
+      showStatus('הגדרות נשמרו בהצלחה!', 'success');
+    });
+  });
+});
 
 // Save notification settings
 document.getElementById('showNotifications').addEventListener('change', (e) => {

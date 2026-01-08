@@ -405,9 +405,10 @@ if (window.keyboardSwitcherLoaded) {
     console.log('Original text:', text);
 
     // Load settings
-    const result = await chrome.storage.sync.get(['enabledLayouts', 'layoutMemory']);
+    const result = await chrome.storage.sync.get(['enabledLayouts', 'layoutMemory', 'caseControl']);
     const enabledLayouts = result.enabledLayouts || ['en', 'he'];
     const layoutMemory = result.layoutMemory || {};
+    const caseControl = result.caseControl || 'preserve';
 
     // Detect current layout
     const sourceLayout = detectLayout(text, enabledLayouts);
@@ -426,7 +427,16 @@ if (window.keyboardSwitcherLoaded) {
 
     // Convert text
     const mapping = getMapping(sourceLayout, targetLayout);
-    const converted = applyMapping(text, mapping);
+    let converted = applyMapping(text, mapping);
+
+    // Apply case transformation based on setting
+    if (caseControl === 'lowercase') {
+      converted = converted.toLowerCase();
+    } else if (caseControl === 'uppercase') {
+      converted = converted.toUpperCase();
+    }
+    // If caseControl === 'preserve', do nothing (keep as-is)
+
     console.log('Converted text:', converted);
 
     // Update memory
@@ -501,10 +511,22 @@ if (window.keyboardSwitcherLoaded) {
 
           if (success) {
             console.log('Successfully replaced text');
-            chrome.runtime.sendMessage({
-              action: "showNotification",
-              message: `Switched: ${result.direction}`
-            }).catch(err => console.log('Notification error (OK):', err.message));
+
+            // Copy converted text to clipboard
+            navigator.clipboard.writeText(result.text).then(() => {
+              console.log('Copied to clipboard:', result.text);
+              chrome.runtime.sendMessage({
+                action: "showNotification",
+                message: `Switched: ${result.direction} (copied to clipboard)`
+              }).catch(err => console.log('Notification error (OK):', err.message));
+            }).catch(err => {
+              console.log('Clipboard copy failed:', err.message);
+              // Show notification without clipboard mention if copy fails
+              chrome.runtime.sendMessage({
+                action: "showNotification",
+                message: `Switched: ${result.direction}`
+              }).catch(err => console.log('Notification error (OK):', err.message));
+            });
           }
         }).catch(err => {
           console.error('Error switching text:', err);
